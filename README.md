@@ -1,117 +1,119 @@
-Uniswap V3 Core Functionality Testing and Learning
-https://img.shields.io/badge/Solidity-0.8.24-blue.svg
-https://img.shields.io/badge/Built%2520with-Forge-orange.svg
-https://img.shields.io/badge/License-MIT-green.svg
+# Uniswap V3 Core Functionality Testing and Learning
 
 This project deeply learns and tests the core functionalities of Uniswap V3 by forking the mainnet test environment, including key components such as Factory, Flash Swap, Liquidity Management, Spot Price, Swap, and TWAP.
 
-📖 Project Overview
+## 📖 Project Overview
+
 This codebase contains a series of test contracts for Uniswap V3's core functionalities, aiming to help developers gain an in-depth understanding of Uniswap V3's internal mechanisms and implementation principles. Each test module provides detailed testing and implementation for specific features.
 
-🧪 Test Modules
-1. Factory Tests (UniswapV3FactoryTest.sol)
-Test functionality to get existing pool addresses
+## 🧪 Test Modules
 
-Test creating new pools
+### 1. Factory Tests (`UniswapV3FactoryTest.sol`)
 
-Verify pool parameter correctness (token0/token1 ordering, fee tiers, etc.)
+- Test functionality to get existing pool addresses
+- Test creating new pools
+- Verify pool parameter correctness (token0/token1 ordering, fee tiers, etc.)
 
-2. Flash Swap Tests (UniswapV3FlashTest.sol)
-Implement and test flash loan functionality
+### 2. Flash Swap Tests (`UniswapV3FlashTest.sol`)
 
-Handle flash loan callback functions
+- Implement and test flash loan functionality
+- Handle flash loan callback functions
+- Calculate and pay flash loan fees
 
-Calculate and pay flash loan fees
+### 3. Liquidity Management Tests (`UniswapV3LiquidityTest.sol`)
 
-3. Liquidity Management Tests (UniswapV3LiquidityTest.sol)
-Test creating new liquidity positions (mint)
+- Test creating new liquidity positions (mint)
+- Test adding liquidity (increaseLiquidity)
+- Test removing liquidity (decreaseLiquidity)
+- Test collecting fees (collect)
 
-Test adding liquidity (increaseLiquidity)
+### 4. Spot Price Calculation Tests (`UniswapV3SpotPriceTest.sol`)
 
-Test removing liquidity (decreaseLiquidity)
+- Calculate spot price through sqrtPriceX96
+- Use FullMath library for precise calculations
+- Handle price calculations for tokens with different decimals
 
-Test collecting fees (collect)
+### 5. Swap Functionality Tests (`UniswapV3SwapTest.sol`)
 
-4. Spot Price Calculation Tests (UniswapV3SpotPriceTest.sol)
-Calculate spot price through sqrtPriceX96
+- Test single-path swaps (exactInputSingle / exactOutputSingle)
+- Test multi-path swaps (exactInput / exactOutput)
+- Handle swaps for tokens with different decimals
 
-Use FullMath library for precise calculations
+### 6. TWAP Oracle (`UniswapV3Twap.sol`)
 
-Handle price calculations for tokens with different decimals
+- Implement time-weighted average price calculations
+- Use Uniswap V3's observation data
+- Provide reliable price oracle functionality
 
-5. Swap Functionality Tests (UniswapV3SwapTest.sol)
-Test single-path swaps (exactInputSingle / exactOutputSingle)
+## 🛠 Installation & Usage
 
-Test multi-path swaps (exactInput / exactOutput)
+### Prerequisites
 
-Handle swaps for tokens with different decimals
+- [Foundry](https://getfoundry.sh/)
+- [Node.js](https://nodejs.org/) (optional)
 
-6. TWAP Oracle (UniswapV3Twap.sol)
-Implement time-weighted average price calculations
+### Installation Steps
 
-Use Uniswap V3's observation data
+1. Clone the project:
 
-Provide reliable price oracle functionality
-
-🛠 Installation & Usage
-Prerequisites
-Foundry
-
-
-Installation Steps
-Clone the project:
-
-bash
+```bash
 git clone https://github.com/williamhjc/foundry-fork-test-uniswapV3.git
-cd foundry-fork-test-uniswapV3
-Install dependencies:
+cd uniswap-v3-learning
+```
 
-bash
+1. Install dependencies:
+
+```bash
 forge install
-Run tests:
+```
 
-bash
-forge test
-Run specific test modules:
+1. Run tests:
 
-bash
-forge test --match-test test_xxx  --fork-url $FORK_URL -vvv
-📚 Learning Points
+```bash
+forge test --fork-url $FORK_URL -vvv
+```
+
+1. Run specific test modules:
+
+```bash
+forge test --match-test test_xxx --fork-url $FORK_URL -vvv
+```
+
+## 📚 Learning Points
+
 Through this project, you will learn:
 
-Uniswap V3 Core Concepts: Ticks, liquidity positions, fee tiers, etc.
+1. **Uniswap V3 Core Concepts**: Ticks, liquidity positions, fee tiers, etc.
+2. **Factory Pattern**: How to create and manage pools
+3. **Flash Loan Mechanism**: Implementation of collateral-free loans
+4. **Liquidity Management**: Adding, removing, and adjusting liquidity
+5. **Price Calculations**: Deriving actual prices from sqrtPriceX96
+6. **Swap Routing**: Implementation of single and multi-path swaps
+7. **TWAP Oracle**: Calculation methods for time-weighted average prices
 
-Factory Pattern: How to create and manage pools
+## 🔧 Tech Stack
 
-Flash Loan Mechanism: Implementation of collateral-free loans
+- **Solidity**: 0.8.24
+- **Forge**: Testing framework
+- **Uniswap V3**: Core protocol
 
-Liquidity Management: Adding, removing, and adjusting liquidity
+## 📄 License
 
-Price Calculations: Deriving actual prices from sqrtPriceX96
+This project is licensed under the MIT License - see the [LICENSE](https://license/) file for details.
 
-Swap Routing: Implementation of single and multi-path swaps
+## 🤝 Contributing
 
-TWAP Oracle: Calculation methods for time-weighted average prices
-
-🔧 Tech Stack
-Solidity: 0.8.24
-
-Forge: Testing framework
-
-Uniswap V3: Core protocol
-
-📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-🤝 Contributing
 Welcome to submit Issues and Pull Requests to improve this project.
 
-📝 Acknowledgments
-Thanks to Uniswap Labs for providing an excellent decentralized trading protocol
+## 📝 Acknowledgments
 
-Thanks to the Foundry team for providing powerful development tools
+- Thanks to [Uniswap Labs](https://uniswap.org/) for providing an excellent decentralized trading protocol
+- Thanks to the [Foundry](https://getfoundry.sh/) team for providing powerful development tools
 
-📞 Contact
+## 📞 Contact
+
 For questions or suggestions, please contact via GitHub Issues or Pull Requests.
 
-Note: This project is for educational purposes only. The code has not been audited and should not be used directly in production environments.
+------
+
+**Note**: This project is for educational purposes only. The code has not been audited and should not be used directly in production environments.
